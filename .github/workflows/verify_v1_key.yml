@@ -18,19 +18,20 @@ jobs:
         run: python -m pip install --quiet cryptography
         shell: bash
       - name: Verify key (no secrets printed)
+        id: verify
         env:
           FRS_UPDATER_PRIVATE_KEY: ${{ secrets.FRS_UPDATER_PRIVATE_KEY }}
         shell: bash
         run: |
           set +x
-          python - << 'PY'
+          result=$(python - << 'PY'
           import base64, hashlib, os, sys
           from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
           from cryptography.hazmat.primitives import serialization
           raw = os.environ.get("FRS_UPDATER_PRIVATE_KEY", "")
           if not raw:
               print("NO MATCH")
-              sys.exit(1)
+              sys.exit(0)
           try:
               pem = raw.strip().encode()
               if b"BEGIN" in pem:
@@ -43,5 +44,8 @@ jobs:
               print("MATCH" if fp == expected else "NO MATCH")
           except Exception:
               print("NO MATCH")
-              sys.exit(1)
           PY
+          )
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          echo "RESULT: $result"
+          echo "$result" >> "$GITHUB_STEP_SUMMARY"
