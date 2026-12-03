@@ -1,36 +1,29 @@
 {
-  "key_id": "frs-mercado-updater-official-v2",
+  "key_id": "frs-mercado-updater-official-v1",
   "payload": {
     "assets": [
       {
         "asset_type": "portable_zip",
-        "name": "FRS_Mercado_Portable_1.0.25.zip",
-        "sha256": "9edfe3b446a4567a3db3a559711e3f36d8296924d3ee7357fb573ff49aedf210",
-        "size": 135145898,
-        "url": "https://github.com/frscomercial6-eng/FRS_Mercado/releases/download/v1.0.25/FRS_Mercado_Portable_1.0.25.zip"
+        "name": "FRS_Mercado_Portable_1.0.27.zip",
+        "sha256": "8ebecec008457fc9159dd7b6a910f6b15981272ed2158b4c4ad291221e92a112",
+        "size": 135670008,
+        "url": "https://github.com/frscomercial6-eng/FRS_Mercado/releases/download/v1.0.27/FRS_Mercado_Portable_1.0.27.zip"
       },
       {
         "asset_type": "installer_exe",
         "name": "FRS_Mercado_Setup.exe",
-        "sha256": "085ce1f058939aeafa388ae7e4c366db1b4c628d6fd675522bbd6c214412d864",
-        "size": 112018939,
-        "url": "https://github.com/frscomercial6-eng/FRS_Mercado/releases/download/v1.0.25/FRS_Mercado_Setup.exe"
-      },
-      {
-        "asset_type": "traditional_exe",
-        "name": "FRS_Mercado_UpdateHelper.exe",
-        "sha256": "266ee9903db92ea42909f2bace5fceb6f7122266877a043abc63a99deeac48c3",
-        "size": 35929605,
-        "url": "https://github.com/frscomercial6-eng/FRS_Mercado/releases/download/v1.0.25/FRS_Mercado_UpdateHelper.exe"
+        "sha256": "49e3a2889494474e5e66d2980e1af8b940b91142ba9428eb953f903f4e6cff12",
+        "size": 112576254,
+        "url": "https://github.com/frscomercial6-eng/FRS_Mercado/releases/download/v1.0.27/FRS_Mercado_Setup.exe"
       }
     ],
     "auto_update": true,
     "channel": "stable",
-    "issued_at": "2026-10-28T18:07:22.160440+00:00",
+    "issued_at": "2026-12-03T19:13:46.259402+00:00",
     "product": "FRS-Mercado",
-    "sequence": 7,
-    "version": "1.0.25"
+    "sequence": 8,
+    "version": "1.0.27"
   },
   "schema": "FRS-MERCADO-UPDATE-MANIFEST-V1",
-  "signature": "7oqNTJqsw3egMJRxPCquGj5MjF5l7h+MCLKSoxIcJAP07wuS493A10XvDQpfm6hikJvdgeGS+1SsEo5vhfhaDA=="
+  "signature": "koJbjn3+M2U3rtpdmoyZ+c711ccsdyNBmB4vMrZq2aYoAaDe55YGrRkCZRcvtxASkwcCQHvMee6ydIXQ9NluCg=="
 }
