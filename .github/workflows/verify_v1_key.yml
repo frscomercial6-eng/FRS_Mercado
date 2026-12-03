@@ -1,0 +1,45 @@
+name: Verify V1 Updater Key (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install cryptography
+        run: python -m pip install --quiet cryptography
+      - name: Verify key (no secrets printed)
+        env:
+          FRS_UPDATER_PRIVATE_KEY: ${{ secrets.FRS_UPDATER_PRIVATE_KEY }}
+        run: |
+          set +x
+          python - << 'PY'
+          import base64, hashlib, os, sys
+          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+          from cryptography.hazmat.primitives import serialization
+          raw = os.environ.get("FRS_UPDATER_PRIVATE_KEY", "")
+          if not raw:
+              print("NO MATCH")
+              sys.exit(1)
+          try:
+              pem = raw.strip().encode()
+              if b"BEGIN" in pem:
+                  key = serialization.load_pem_private_key(pem, password=None)
+              else:
+                  key = Ed25519PrivateKey.from_private_bytes(base64.b64decode(pem, validate=True))
+              pub = key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+              fp = hashlib.sha256(pub).hexdigest()
+              expected = "6e474d14567bc1ed74fe6be7bf0581209f96d69013ab994411df4e6489d32661"
+              print("MATCH" if fp == expected else "NO MATCH")
+          except Exception:
+              print("NO MATCH")
+              sys.exit(1)
+          PY
