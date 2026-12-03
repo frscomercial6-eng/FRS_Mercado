@@ -54,12 +54,12 @@ jobs:
           }
           $file = Get-Item $dest
           Write-Host "Downloaded: $($file.Name) ($($file.Length) bytes)"
-          $expectedSize = 88078571
+          $expectedSize = 135670008
           if ($file.Length -ne $expectedSize) {
             Write-Error "Size mismatch: expected $expectedSize, got $($file.Length)"
             exit 1
           }
-          $expectedHash = "a544d96a0266408eebbdabc0de61dedb23a1e15c67e9f892e81b2b63a043aa17"
+          $expectedHash = "8ebecec008457fc9159dd7b6a910f6b15981272ed2158b4c4ad291221e92a112"
           $actualHash = Get-FileHash -Path $dest -Algorithm SHA256 | Select-Object -ExpandProperty Hash
           if ($actualHash -ne $expectedHash) {
             Write-Error "SHA256 mismatch: expected $expectedHash, got $actualHash"
@@ -81,12 +81,12 @@ jobs:
           }
           $file = Get-Item $dest
           Write-Host "Downloaded: $($file.Name) ($($file.Length) bytes)"
-          $expectedSize = 114068976
+          $expectedSize = 112576254
           if ($file.Length -ne $expectedSize) {
             Write-Error "Size mismatch: expected $expectedSize, got $($file.Length)"
             exit 1
           }
-          $expectedHash = "d2d0456a8a638604da1fa68e61e0d3e1355500d5d2ee5ee5e94475d2ed3550d1"
+          $expectedHash = "49e3a2889494474e5e66d2980e1af8b940b91142ba9428eb953f903f4e6cff12"
           $actualHash = Get-FileHash -Path $dest -Algorithm SHA256 | Select-Object -ExpandProperty Hash
           if ($actualHash -ne $expectedHash) {
             Write-Error "SHA256 mismatch: expected $expectedHash, got $actualHash"
