@@ -2,6 +2,7 @@
   "schema": "FRS-MERCADO-UPDATE-PUBLIC-KEYS-V1",
   "keys": {
     "frs-mercado-updater-official-v1": "QeHSFQ4XN6B/SpBSEnHuxifBXdiB3cq1MQXxHRyio0E=",
-    "frs-mercado-updater-official-v2": "ySBs0v1HB5FI4zaxai1M/BsEORHDp2uSfSFRQ1RXt+E="
+    "frs-mercado-updater-official-v2": "ySBs0v1HB5FI4zaxai1M/BsEORHDp2uSfSFRQ1RXt+E=",
+    "frs-mercado-updater-official-v3": "dBZ7AugEUVdDQyUZxEB6BDdqu/3XwVixkqvU3dBsXSE="
   }
 }
